@@ -1,0 +1,35 @@
+<h2>Supplier Details</h2>
+
+<div *ngIf="supplier">
+
+  <label>ID:</label>
+  <input [(ngModel)]="supplier.id" name="id" readonly />
+
+  <label>Supplier Name:</label>
+  <input [(ngModel)]="supplier.supplierName" name="supplierName" />
+
+  <label>Location:</label>
+  <input [(ngModel)]="supplier.location" name="location" />
+
+  <label>Email:</label>
+  <input [(ngModel)]="supplier.email" name="email" />
+
+  <label>Contact Person:</label>
+  <input [(ngModel)]="supplier.contactPerson" name="contactPerson" />
+
+  <label>Phone:</label>
+  <input [(ngModel)]="supplier.phone" name="phone" />
+
+  <label>Products Supplied (comma separated):</label>
+  <textarea 
+  [ngModel]="supplier.productsSupplied.join(', ')" 
+  (ngModelChange)="supplier.productsSupplied = $event.split(', ')"
+  name="products">
+  </textarea>
+
+  <br><br>
+
+  <button (click)="saveChanges()">Save</button>
+  <button (click)="goBack()">Back</button>
+
+</div>
